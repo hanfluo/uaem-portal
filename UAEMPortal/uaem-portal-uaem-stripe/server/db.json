@@ -1,0 +1,27 @@
+{
+  "users": [],
+  "items": [
+    {
+      "id": "sample1",
+      "tipo": "tarea",
+      "titulo": "Ejercicios Termodin\u00e1mica - Gen 2022",
+      "descripcion": "Colecci\u00f3n de ejercicios resueltos.",
+      "autor": "Alumno A",
+      "precio": 0,
+      "fileName": null,
+      "originalName": null,
+      "createdAt": "2022-05-10"
+    },
+    {
+      "id": "sample2",
+      "tipo": "proyecto",
+      "titulo": "Proyecto Maquinaria - Gen 2021",
+      "descripcion": "Proyecto completo con planos.",
+      "autor": "Equipo B",
+      "precio": 50,
+      "fileName": null,
+      "originalName": null,
+      "createdAt": "2021-11-20"
+    }
+  ]
+}

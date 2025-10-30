@@ -1,0 +1,7 @@
+import React,{useState} from 'react'
+import axios from 'axios'
+export default function Upload({user}){
+  const [form,setForm]=useState({tipo:'tarea',titulo:'',descripcion:'',autor:'',precio:0}); const [file,setFile]=useState(null)
+  async function submit(e){ e.preventDefault(); if(!user){return alert('Inicia sesión')} const fd=new FormData(); fd.append('tipo',form.tipo); fd.append('titulo',form.titulo); fd.append('descripcion',form.descripcion); fd.append('autor',form.autor); fd.append('precio',String(form.precio)); if(file) fd.append('file',file); try{ await axios.post('/api/items', fd, { headers: { Authorization: 'Bearer '+localStorage.getItem('uaem_token') } }); alert('Subido'); setForm({tipo:'tarea',titulo:'',descripcion:'',autor:'',precio:0}); setFile(null) }catch(e){ alert('Error') } }
+  return (<section><h2 className='text-2xl font-bold text-[var(--uaem-green)]'>Subir</h2><form onSubmit={submit} className='mt-4'><input placeholder='Título' value={form.titulo} onChange={e=>setForm({...form,titulo:e.target.value})} className='w-full px-3 py-2 rounded border'/><input placeholder='Autor' value={form.autor} onChange={e=>setForm({...form,autor:e.target.value})} className='w-full px-3 py-2 rounded border mt-2'/><input type='file' onChange={e=>setFile(e.target.files[0])} className='mt-2'/><button type='submit' className='mt-2 px-4 py-2 bg-[var(--uaem-green)] text-white rounded'>Subir</button></form></section>)
+}
